@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import { HERO_MEDIA, getCloudinaryUrl } from '../data/media';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Paowper.Booth — Every Moment Deserves to be Remembered',
+  description = 'Paowper.Booth in Situbondo, Indonesia. DSLR Photobooth & Mingle Photobooth offering professional photo printing and memorable interactive event experiences.',
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://paowper-booth.pages.dev').toString();
+const ogImageUrl = getCloudinaryUrl(HERO_MEDIA.main.cloudinaryPublicId, 1200);
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Paowper.Booth',
+  description,
+  url: canonicalUrl,
+  telephone: '+62895803015533',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Situbondo',
+    addressRegion: 'Jawa Timur',
+    addressCountry: 'ID',
+  },
+  sameAs: ['https://www.instagram.com/paowper.booth/'],
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="id_ID" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google Fonts: Fraunces (Editorial Serif) + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <slot />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

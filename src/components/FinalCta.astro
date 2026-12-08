@@ -1,0 +1,42 @@
+---
+import { BRAND_LOGOS } from '../data/media';
+import { INSTAGRAM_URL, buildWhatsAppUrl } from '../data/pricing';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const finalBookingUrl = buildWhatsAppUrl(
+  'Halo Paowper.Booth, saya ingin diskusi dan booking untuk event saya.'
+);
+---
+
+<section class="final-cta">
+  <div class="container final-cta-inner" data-reveal>
+    <div class="final-logo-crop" aria-hidden="true">
+      <img src={BRAND_LOGOS.iconCream} alt="" width="140" height="140" />
+    </div>
+    <h2 class="final-title">
+      Ready to turn your celebration into <em>keepsakes?</em>
+    </h2>
+    <p class="final-subtitle">
+      Tell us about your event date, venue, and whether you&rsquo;re leaning toward Paowper Classic or Mingle Photobooth.
+    </p>
+    <div class="final-actions">
+      <a
+        href={finalBookingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-cream btn-lg"
+      >
+        <WhatsAppIcon size={18} />
+        Chat on WhatsApp Now
+      </a>
+      <a
+        href={INSTAGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-ghost-light btn-lg"
+      >
+        Follow @paowper.booth
+      </a>
+    </div>
+  </div>
+</section>

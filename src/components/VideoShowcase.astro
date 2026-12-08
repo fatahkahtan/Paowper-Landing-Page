@@ -1,0 +1,51 @@
+---
+import { YOUTUBE_SHORTS } from '../data/videos';
+---
+
+<section class="video-showcase" id="video">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div>
+        <p class="section-kicker">Video Showcase</p>
+        <h2 class="section-title">See the <em>energy</em> in motion.</h2>
+      </div>
+      <p class="section-desc">
+        Real moments from Javanese weddings, garden parties, and candid guest celebrations.
+      </p>
+    </div>
+
+    <div class="shorts-grid" data-reveal>
+      {YOUTUBE_SHORTS.map((video) => (
+        <article class="short-card">
+          <div class="short-frame">
+            <button
+              type="button"
+              class="short-facade"
+              data-embed-url={video.embedUrl}
+              data-video-title={`${video.title} — Paowper.Booth`}
+              aria-label={`Play ${video.title} video`}
+            >
+              <img
+                src={video.thumbnailUrl}
+                alt={`${video.title} — Paowper.Booth video thumbnail`}
+                class="short-poster"
+                width="480"
+                height="854"
+                loading="lazy"
+              />
+              <span class="short-play-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </button>
+          </div>
+          <div class="short-meta">
+            <span class="short-num">{video.label}</span>
+            <h3>{video.title}</h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,114 @@
+---
+import { SERVICE_MEDIA, getCloudinaryUrl } from '../data/media';
+import { buildWhatsAppUrl } from '../data/pricing';
+
+const classicUrl = buildWhatsAppUrl(
+  'Halo Paowper.Booth, saya tertarik dengan layanan Paowper Classic.'
+);
+const mingleUrl = buildWhatsAppUrl(
+  'Halo Paowper.Booth, saya ingin tanya info dan paket Mingle Photobooth.'
+);
+---
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div>
+        <p class="section-kicker">Our Services</p>
+        <h2 class="section-title">Two ways to capture <em>your crowd.</em></h2>
+      </div>
+      <p class="section-desc">
+        Choose a dedicated DSLR station with instant thermal prints, or a roaming crew experience that meets guests right where the celebration happens.
+      </p>
+    </div>
+
+    <div class="services-stack">
+      <article class="service-card service-classic" data-reveal>
+        <div class="service-media">
+          <figure class="service-img-wrap service-img-portrait">
+            <img
+              src={getCloudinaryUrl(SERVICE_MEDIA.classic.cloudinaryPublicId, 900)}
+              alt={SERVICE_MEDIA.classic.alt}
+              width={SERVICE_MEDIA.classic.width}
+              height={SERVICE_MEDIA.classic.height}
+              loading="lazy"
+              data-asset-id={SERVICE_MEDIA.classic.id}
+            />
+          </figure>
+          <div class="service-badge">Service A &bull; Booth Station</div>
+        </div>
+
+        <div class="service-content">
+          <h3 class="service-name">Paowper Classic</h3>
+          <p class="service-tagline">
+            Our signature DSLR photobooth station built for crisp portraits, custom-framed thermal prints, and effortless guest flow.
+          </p>
+
+          <ul class="feature-list">
+            <li>DSLR photobooth setup for sharp, flash-lit quality</li>
+            <li>Thermal photo printing with clean, durable finish</li>
+            <li>Unlimited photo printing according to approved package inclusions</li>
+            <li>Custom photo frames tailored to your event theme</li>
+            <li>Digital photo delivery for easy sharing</li>
+            <li>Professional crew assisting guests throughout the session</li>
+          </ul>
+
+          <div class="service-actions">
+            <a href="#packages" class="btn btn-primary">See Classic Packages</a>
+            <a
+              href={classicUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Ask About Classic
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card service-mingle" data-reveal>
+        <div class="service-content">
+          <h3 class="service-name">Mingle Photobooth</h3>
+          <p class="service-tagline">
+            No conventional booth required. Our crew moves through your venue, capturing intimate, candid, and high-energy guest interactions.
+          </p>
+
+          <ul class="feature-list">
+            <li>No conventional booth required&mdash;fits dynamic venues</li>
+            <li>Crew approaches guests directly for natural participation</li>
+            <li>Interactive and intimate experience across tables and dance floors</li>
+            <li>Flexible event coverage that follows the celebration</li>
+            <li>Candid guest interaction alongside posed group shots</li>
+            <li>Short videos and boomerang content ready to share</li>
+          </ul>
+
+          <div class="service-actions">
+            <a
+              href={mingleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Inquire Mingle via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="service-media">
+          <figure class="service-img-wrap service-img-portrait">
+            <img
+              src={getCloudinaryUrl(SERVICE_MEDIA.mingle.cloudinaryPublicId, 900)}
+              alt={SERVICE_MEDIA.mingle.alt}
+              width={SERVICE_MEDIA.mingle.width}
+              height={SERVICE_MEDIA.mingle.height}
+              loading="lazy"
+              data-asset-id={SERVICE_MEDIA.mingle.id}
+            />
+          </figure>
+          <div class="service-badge badge-cream">Service B &bull; Roaming Coverage</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

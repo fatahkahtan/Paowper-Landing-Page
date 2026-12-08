@@ -1,0 +1,142 @@
+---
+import {
+  CLASSIC_PACKAGES,
+  MINGLE_NO_PRINT_TIERS,
+  MINGLE_WITH_PRINT_TIERS,
+  PER_PRINT_OPTIONS,
+  buildWhatsAppUrl,
+} from '../data/pricing';
+---
+
+<section class="packages" id="packages">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div>
+        <p class="section-kicker">Pricelist Spesial Oktober</p>
+        <h2 class="section-title">Transparent rates for <em>every</em> celebration.</h2>
+      </div>
+      <p class="section-desc">
+        Choose between our <strong>Classic Photobooth (dengan box)</strong>, <strong>Mingle Photobooth</strong> (with or without prints), or flexible per-print pricing.
+      </p>
+    </div>
+
+    <!-- Group 1: Classic Photobooth (dengan box) -->
+    <div class="pricing-group" data-reveal>
+      <div class="pricing-group-head">
+        <h3>Classic Photobooth <span class="group-tag">(dengan box)</span></h3>
+        <p>DSLR photobooth station, thermal printing, custom frames, digital delivery &amp; professional crew.</p>
+      </div>
+
+      <div class="pricing-grid pricing-grid-3">
+        {CLASSIC_PACKAGES.map((pkg) => (
+          <article class={`price-card${pkg.popular ? ' is-highlighted' : ''}`}>
+            <div class="price-top">
+              {pkg.popular ? (
+                <div class="price-pill-row">
+                  <span class="duration-pill">{pkg.duration}</span>
+                  <span class="popular-tag">Popular</span>
+                </div>
+              ) : (
+                <span class="duration-pill">{pkg.duration}</span>
+              )}
+              <p class="price-amount">{pkg.price}</p>
+            </div>
+            <ul class="price-inclusions">
+              {pkg.inclusions.map((inc) => (
+                <li>{inc}</li>
+              ))}
+            </ul>
+            <a
+              href={buildWhatsAppUrl(pkg.whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`btn ${pkg.popular ? 'btn-primary' : 'btn-outline'} btn-full`}
+            >
+              Book {pkg.duration}
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Group 2: Mingle Photobooth -->
+    <div class="pricing-group" data-reveal>
+      <div class="pricing-group-head">
+        <h3>Mingle Photobooth</h3>
+        <p>Roaming crew experience&mdash;available <strong>Tanpa Cetak</strong> (digital &amp; boomerang) or <strong>+ Cetak Foto</strong>.</p>
+      </div>
+
+      <div class="mingle-split">
+        <div class="mingle-tier-panel">
+          <div class="mingle-panel-head">
+            <span class="duration-pill">Tanpa Cetak</span>
+            <span class="panel-sub">Digital photos, short videos &amp; boomerang</span>
+          </div>
+          <div class="tier-rows">
+            {MINGLE_NO_PRINT_TIERS.map((tier) => (
+              <div class="tier-row">
+                <div>
+                  <span class="tier-dur">{tier.duration}</span>
+                  <span class="tier-price">{tier.price}</span>
+                </div>
+                <a
+                  href={buildWhatsAppUrl(tier.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm"
+                >
+                  Book
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="mingle-tier-panel panel-navy">
+          <div class="mingle-panel-head">
+            <span class="duration-pill">Photobooth + Cetak Foto</span>
+            <span class="panel-sub">Roaming crew + instant printed keepsakes</span>
+          </div>
+          <div class="tier-rows">
+            {MINGLE_WITH_PRINT_TIERS.map((tier) => (
+              <div class="tier-row">
+                <div>
+                  <span class="tier-dur">{tier.duration}</span>
+                  <span class="tier-price">{tier.price}</span>
+                </div>
+                <a
+                  href={buildWhatsAppUrl(tier.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-cream btn-sm"
+                >
+                  Book
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-Print / Per-Orang Option -->
+    <div class="mingle-callout" data-reveal>
+      <div>
+        <h3>{PER_PRINT_OPTIONS.heading}</h3>
+        <p class="per-print-rates">
+          <span><strong>Cetak &gt; 50 pcs</strong> = Rp15.000 / pcs</span>
+          <span class="rate-sep" aria-hidden="true">&bull;</span>
+          <span><strong>Cetak &lt; 50 pcs</strong> = Rp10.000 / pcs</span>
+        </p>
+      </div>
+      <a
+        href={buildWhatsAppUrl(PER_PRINT_OPTIONS.whatsappMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary"
+      >
+        Tanya Hitungan Per Cetak
+      </a>
+    </div>
+  </div>
+</section>

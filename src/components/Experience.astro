@@ -1,0 +1,39 @@
+---
+import { EXPERIENCE_ITEMS, getCloudinaryUrl } from '../data/media';
+---
+
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div>
+        <p class="section-kicker">The Paowper Standard</p>
+        <h2 class="section-title">Crafted down to the <em>smallest</em> detail.</h2>
+      </div>
+      <p class="section-desc">
+        Every touchpoint&mdash;from how our crew greets your guests to how a print feels in their hands&mdash;is designed with care.
+      </p>
+    </div>
+
+    <div class="bento-grid">
+      {EXPERIENCE_ITEMS.map((item) => (
+        <article class={`bento-card${item.isWide ? ' bento-wide' : ''}`} data-reveal>
+          <div class={`bento-media${item.isPortrait ? ' bento-media-portrait' : ''}`}>
+            <img
+              src={getCloudinaryUrl(item.media.cloudinaryPublicId, item.isPortrait ? 900 : 1200)}
+              alt={item.media.alt}
+              width={item.media.width}
+              height={item.media.height}
+              loading="lazy"
+              data-asset-id={item.media.id}
+            />
+          </div>
+          <div class="bento-copy">
+            <span class="bento-tag">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

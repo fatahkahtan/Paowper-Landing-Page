@@ -1,0 +1,83 @@
+---
+import { BRAND_LOGOS } from '../data/media';
+import { INSTAGRAM_URL, buildWhatsAppUrl } from '../data/pricing';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const bookingUrl = buildWhatsAppUrl(
+  'Halo Paowper.Booth, saya ingin tanya ketersediaan booking photobooth.'
+);
+---
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a href="#top" class="brand-lockup" aria-label="Paowper.Booth Home">
+      <span class="brand-icon-crop" aria-hidden="true">
+        <img src={BRAND_LOGOS.iconNavy} alt="" width="44" height="44" />
+      </span>
+      <span class="brand-wordmark">
+        <span class="brand-name">Paowper<span class="brand-dot">.</span>Booth</span>
+        <span class="brand-sub">Situbondo</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#portfolio" class="nav-link">Portfolio</a>
+      <a href="#packages" class="nav-link">Packages</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a
+        href={bookingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-sm nav-cta"
+      >
+        <WhatsAppIcon size={16} />
+        Book via WhatsApp
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="Open navigation menu"
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#services" class="mobile-link">Services</a>
+      <a href="#portfolio" class="mobile-link">Portfolio</a>
+      <a href="#packages" class="mobile-link">Packages</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#faq" class="mobile-link">FAQ</a>
+      <div class="mobile-drawer-cta">
+        <a
+          href={bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-full"
+        >
+          Book via WhatsApp
+        </a>
+        <a
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline btn-full"
+        >
+          Instagram @paowper.booth
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,98 @@
+---
+import { BRAND_LOGOS, HERO_MEDIA, getCloudinaryUrl } from '../data/media';
+import { buildWhatsAppUrl } from '../data/pricing';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const heroBookingUrl = buildWhatsAppUrl(
+  'Halo Paowper.Booth, saya ingin konsultasi booking event.'
+);
+---
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy" data-reveal>
+      <div class="eyebrow">
+        <span>Situbondo, Indonesia &bull; DSLR &amp; Mingle Photobooth</span>
+      </div>
+
+      <h1 class="hero-title">
+        Every Moment<br />
+        Deserves to be <em>Remembered.</em>
+      </h1>
+
+      <p class="hero-subtitle">
+        More than a photobooth. We turn your celebrations into memories you can take home.
+      </p>
+
+      <div class="hero-cta-group">
+        <a
+          href={heroBookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-lg"
+        >
+          <WhatsAppIcon size={18} />
+          Inquire on WhatsApp
+        </a>
+        <a href="#portfolio" class="btn btn-outline btn-lg">
+          View Portfolio
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-label">Experience</span>
+          <span class="meta-value">Classic &amp; Mingle</span>
+        </div>
+        <div class="meta-divider" aria-hidden="true"></div>
+        <div class="meta-item">
+          <span class="meta-label">Output</span>
+          <span class="meta-value">Thermal Prints &amp; Digital</span>
+        </div>
+        <div class="meta-divider" aria-hidden="true"></div>
+        <div class="meta-item">
+          <span class="meta-label">Home Base</span>
+          <span class="meta-value">Situbondo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-collage" data-reveal>
+      <figure class="collage-card collage-main">
+        <img
+          src={getCloudinaryUrl(HERO_MEDIA.main.cloudinaryPublicId, 1200)}
+          alt={HERO_MEDIA.main.alt}
+          width={HERO_MEDIA.main.width}
+          height={HERO_MEDIA.main.height}
+          data-asset-id={HERO_MEDIA.main.id}
+        />
+        <figcaption class="frame-tag">01 / Couple Portrait</figcaption>
+      </figure>
+
+      <figure class="collage-card collage-secondary">
+        <img
+          src={getCloudinaryUrl(HERO_MEDIA.secondary.cloudinaryPublicId, 900)}
+          alt={HERO_MEDIA.secondary.alt}
+          width={HERO_MEDIA.secondary.width}
+          height={HERO_MEDIA.secondary.height}
+          data-asset-id={HERO_MEDIA.secondary.id}
+        />
+        <figcaption class="frame-tag">02 / Crew &amp; Crowd</figcaption>
+      </figure>
+
+      <figure class="collage-card collage-accent">
+        <img
+          src={getCloudinaryUrl(HERO_MEDIA.accent.cloudinaryPublicId, 800)}
+          alt={HERO_MEDIA.accent.alt}
+          width={HERO_MEDIA.accent.width}
+          height={HERO_MEDIA.accent.height}
+          data-asset-id={HERO_MEDIA.accent.id}
+        />
+      </figure>
+
+      <div class="hero-stamp" aria-hidden="true">
+        <img src={BRAND_LOGOS.iconCream} alt="" width="120" height="90" />
+      </div>
+    </div>
+  </div>
+</section>

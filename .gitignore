@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Exclude high-resolution local photography archives from Git deployment
+# (Production uses Cloudinary public delivery URLs)
+UI Photo/
+Foto Mempelai/
+Foto Bridemaid/
+Foto Rame-rame/
+Foto Tamu/
+Logo/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

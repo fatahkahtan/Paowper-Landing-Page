@@ -1,0 +1,66 @@
+---
+import { PORTFOLIO_MEDIA, getCloudinaryUrl } from '../data/media';
+
+function getItemClass(variant?: 'featured' | 'wide' | 'standard'): string {
+  if (variant === 'featured') return 'portfolio-item is-featured';
+  if (variant === 'wide') return 'portfolio-item is-wide';
+  return 'portfolio-item';
+}
+---
+
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-header portfolio-header" data-reveal>
+      <div>
+        <p class="section-kicker">Real Documentation</p>
+        <h2 class="section-title">Frames from <em>real celebrations.</em></h2>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter portfolio by category">
+        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter-btn" data-filter="bride" role="tab" aria-selected="false">Bride</button>
+        <button type="button" class="filter-btn" data-filter="maids" role="tab" aria-selected="false">Bridesmaids</button>
+        <button type="button" class="filter-btn" data-filter="rame" role="tab" aria-selected="false">Rame-rame</button>
+      </div>
+    </div>
+
+    <div class="portfolio-grid" id="portfolioGrid">
+      {PORTFOLIO_MEDIA.map((item, idx) => (
+        <figure class={getItemClass(item.layoutVariant)} data-category={item.category} data-reveal>
+          <button
+            type="button"
+            class="portfolio-trigger"
+            data-index={String(idx)}
+            aria-label={item.ariaLabel ?? `Open ${item.alt} in lightbox`}
+          >
+            <img
+              src={getCloudinaryUrl(item.cloudinaryPublicId, item.layoutVariant === 'featured' ? 1400 : 1000)}
+              alt={item.alt}
+              width={item.width}
+              height={item.height}
+              loading="lazy"
+              data-asset-id={item.id}
+            />
+            <span class="portfolio-overlay">
+              <span class="overlay-cat">{item.categoryLabel}</span>
+              <span class="overlay-zoom">View Frame +</span>
+            </span>
+          </button>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio photo viewer" hidden>
+  <div class="lightbox-backdrop" data-lightbox-close></div>
+  <div class="lightbox-dialog">
+    <button type="button" class="lightbox-close" aria-label="Close lightbox" data-lightbox-close>&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&larr;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">&rarr;</button>
+  </div>
+</div>

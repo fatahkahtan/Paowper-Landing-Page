@@ -1,0 +1,35 @@
+---
+import { FAQ_ITEMS } from '../data/faq';
+---
+
+<section class="faq" id="faq">
+  <div class="container faq-layout">
+    <div class="faq-intro" data-reveal>
+      <p class="section-kicker">FAQ</p>
+      <h2 class="section-title">Questions, <em>answered.</em></h2>
+      <p class="section-desc">
+        Everything you need to know before locking in your event date. Still have something specific in mind? Reach us directly on WhatsApp.
+      </p>
+    </div>
+
+    <div class="faq-list" data-reveal>
+      {FAQ_ITEMS.map((item) => (
+        <div class="faq-item">
+          <button
+            type="button"
+            class="faq-trigger"
+            aria-expanded="false"
+            aria-controls={item.id}
+            id={`btn-${item.id}`}
+          >
+            <span>{item.question}</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel" id={item.id} role="region" aria-labelledby={`btn-${item.id}`} hidden>
+            <p>{item.answer}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
