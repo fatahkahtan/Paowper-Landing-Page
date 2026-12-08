@@ -1,35 +1,31 @@
-export interface YouTubeShortItem {
+export interface InstagramReelItem {
   id: string;
   label: string;
   title: string;
-  shareUrl: string;
-  thumbnailUrl: string;
+  reelUrl: string;
   embedUrl: string;
 }
 
-export const YOUTUBE_SHORTS: YouTubeShortItem[] = [
+export const INSTAGRAM_REELS: InstagramReelItem[] = [
   {
-    id: 'oLJO7Hlb4LA',
+    id: 'DWu7suREp7D',
     label: '01 / Reel',
-    title: 'Video Wedding Jawa',
-    shareUrl: 'https://youtube.com/shorts/oLJO7Hlb4LA?feature=share',
-    thumbnailUrl: 'https://i.ytimg.com/vi/oLJO7Hlb4LA/hqdefault.jpg',
-    embedUrl: 'https://www.youtube-nocookie.com/embed/oLJO7Hlb4LA?autoplay=1&rel=0',
+    title: 'Wedding Celebration Reel',
+    reelUrl: 'https://www.instagram.com/reel/DWu7suREp7D/',
+    embedUrl: 'https://www.instagram.com/reel/DWu7suREp7D/embed/',
   },
   {
-    id: '32CxbyLVKtY',
+    id: 'DZVGcUdycm8',
     label: '02 / Reel',
-    title: 'Video Garden Party',
-    shareUrl: 'https://youtube.com/shorts/32CxbyLVKtY?feature=share',
-    thumbnailUrl: 'https://i.ytimg.com/vi/32CxbyLVKtY/hqdefault.jpg',
-    embedUrl: 'https://www.youtube-nocookie.com/embed/32CxbyLVKtY?autoplay=1&rel=0',
+    title: 'Candid Guest Moments',
+    reelUrl: 'https://www.instagram.com/reel/DZVGcUdycm8/',
+    embedUrl: 'https://www.instagram.com/reel/DZVGcUdycm8/embed/',
   },
   {
-    id: 'h3jVP1XalP8',
+    id: 'Df6l3EaN-Cv',
     label: '03 / Reel',
-    title: 'The events end, the memories stay',
-    shareUrl: 'https://youtube.com/shorts/h3jVP1XalP8?feature=share',
-    thumbnailUrl: 'https://i.ytimg.com/vi/h3jVP1XalP8/hqdefault.jpg',
-    embedUrl: 'https://www.youtube-nocookie.com/embed/h3jVP1XalP8?autoplay=1&rel=0',
+    title: 'Mingle & Booth Energy',
+    reelUrl: 'https://www.instagram.com/reel/Df6l3EaN-Cv/',
+    embedUrl: 'https://www.instagram.com/reel/Df6l3EaN-Cv/embed/',
   },
 ];

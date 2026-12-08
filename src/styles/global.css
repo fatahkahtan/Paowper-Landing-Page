@@ -232,7 +232,8 @@ button {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 200;
+  transform: translateZ(0);
   background-color: rgba(250, 246, 239, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -927,7 +928,7 @@ button {
 }
 
 /* ==========================================================================
-   VIDEO SHOWCASE (YOUTUBE SHORTS 9:16)
+   VIDEO SHOWCASE (INSTAGRAM REELS 9:16)
    ========================================================================== */
 .video-showcase {
   padding-block: clamp(64px, 8vw, 108px);
@@ -949,6 +950,8 @@ button {
 
 .short-frame {
   position: relative;
+  z-index: 0;
+  isolation: isolate;
   width: 100%;
   aspect-ratio: 9 / 16;
   border-radius: var(--radius-lg);
@@ -961,9 +964,34 @@ button {
 .short-frame iframe {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.reel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  width: fit-content;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-soft);
+  transition: color 0.2s var(--ease);
+}
+
+.reel-link:hover {
+  color: var(--navy-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.video-showcase-cta {
+  margin-top: clamp(28px, 4vw, 40px);
+  display: flex;
+  justify-content: center;
 }
 
 .short-meta {
@@ -1872,53 +1900,4 @@ button {
     opacity: 1;
     transform: none;
   }
-}
-
-
-/* ==========================================================================
-   YOUTUBE THUMBNAIL-FIRST CLICK-TO-LOAD FACADE
-   ========================================================================== */
-.short-facade {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background-color: var(--navy-deep);
-  display: block;
-  overflow: hidden;
-}
-
-.short-poster {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s var(--ease), filter 0.3s var(--ease);
-}
-
-.short-facade:hover .short-poster {
-  transform: scale(1.03);
-  filter: brightness(0.9);
-}
-
-.short-play-btn {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background-color: rgba(239, 228, 209, 0.94);
-  color: var(--navy-deep);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
-  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
-}
-
-.short-facade:hover .short-play-btn,
-.short-facade:focus-visible .short-play-btn {
-  transform: translate(-50%, -50%) scale(1.08);
-  background-color: #ffffff;
 }

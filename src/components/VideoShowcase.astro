@@ -1,5 +1,6 @@
 ---
-import { YOUTUBE_SHORTS } from '../data/videos';
+import { INSTAGRAM_URL } from '../data/pricing';
+import { INSTAGRAM_REELS } from '../data/videos';
 ---
 
 <section class="video-showcase" id="video">
@@ -15,37 +16,43 @@ import { YOUTUBE_SHORTS } from '../data/videos';
     </div>
 
     <div class="shorts-grid" data-reveal>
-      {YOUTUBE_SHORTS.map((video) => (
+      {INSTAGRAM_REELS.map((reel) => (
         <article class="short-card">
           <div class="short-frame">
-            <button
-              type="button"
-              class="short-facade"
-              data-embed-url={video.embedUrl}
-              data-video-title={`${video.title} — Paowper.Booth`}
-              aria-label={`Play ${video.title} video`}
-            >
-              <img
-                src={video.thumbnailUrl}
-                alt={`${video.title} — Paowper.Booth video thumbnail`}
-                class="short-poster"
-                width="480"
-                height="854"
-                loading="lazy"
-              />
-              <span class="short-play-btn" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </span>
-            </button>
+            <iframe
+              src={reel.embedUrl}
+              title={`${reel.title} — Paowper.Booth Instagram Reel`}
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
           </div>
           <div class="short-meta">
-            <span class="short-num">{video.label}</span>
-            <h3>{video.title}</h3>
+            <span class="short-num">{reel.label}</span>
+            <h3>{reel.title}</h3>
+            <a
+              class="reel-link"
+              href={reel.reelUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch on Instagram &nearr;
+            </a>
           </div>
         </article>
       ))}
+    </div>
+
+    <div class="video-showcase-cta" data-reveal>
+      <a
+        class="btn btn-outline"
+        href={INSTAGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Follow &amp; Watch More on @paowper.booth
+      </a>
     </div>
   </div>
 </section>

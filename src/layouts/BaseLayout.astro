@@ -8,11 +8,11 @@ interface Props {
 }
 
 const {
-  title = 'Paowper.Booth — Every Moment Deserves to be Remembered',
+  title = 'Paowper.Booth — Every Moments Should Be Printed',
   description = 'Paowper.Booth in Situbondo, Indonesia. DSLR Photobooth & Mingle Photobooth offering professional photo printing and memorable interactive event experiences.',
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://paowper-booth.pages.dev').toString();
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://paowper.site').toString();
 const ogImageUrl = getCloudinaryUrl(HERO_MEDIA.main.cloudinaryPublicId, 1200);
 
 const localBusinessSchema = {

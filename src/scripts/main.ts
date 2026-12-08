@@ -182,27 +182,7 @@ if (prefersReduced || !('IntersectionObserver' in window)) {
   revealEls.forEach((el) => observer.observe(el));
 }
 
-// 7. YouTube Shorts Thumbnail-First Click-to-Load
-const shortFacades = Array.from(document.querySelectorAll<HTMLButtonElement>('.short-facade'));
-shortFacades.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const embedUrl = btn.dataset.embedUrl;
-    const title = btn.dataset.videoTitle ?? 'Paowper.Booth Event Video';
-    const frame = btn.parentElement;
-    if (!embedUrl || !frame) return;
-
-    const iframe = document.createElement('iframe');
-    iframe.src = embedUrl;
-    iframe.title = title;
-    iframe.allow =
-      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-    iframe.allowFullscreen = true;
-    frame.innerHTML = '';
-    frame.appendChild(iframe);
-  });
-});
-
-// 8. Current year in footer
+// 7. Current year in footer
 const yearEl = document.getElementById('yearNow');
 if (yearEl) {
   yearEl.textContent = String(new Date().getFullYear());
