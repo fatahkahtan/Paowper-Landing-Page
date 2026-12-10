@@ -18,7 +18,7 @@ const mobileDrawer = document.getElementById('mobileDrawer');
 if (menuToggle && mobileDrawer) {
   const closeMenu = (): void => {
     menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    menuToggle.setAttribute('aria-label', 'Buka menu navigasi');
     mobileDrawer.hidden = true;
   };
 
@@ -27,7 +27,7 @@ if (menuToggle && mobileDrawer) {
     menuToggle.setAttribute('aria-expanded', String(!expanded));
     menuToggle.setAttribute(
       'aria-label',
-      expanded ? 'Open navigation menu' : 'Close navigation menu'
+      expanded ? 'Buka menu navigasi' : 'Tutup menu navigasi'
     );
     mobileDrawer.hidden = expanded;
   });

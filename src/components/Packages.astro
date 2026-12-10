@@ -12,19 +12,19 @@ import {
   <div class="container">
     <div class="section-header" data-reveal>
       <div>
-        <p class="section-kicker">Pricelist Spesial Oktober</p>
-        <h2 class="section-title">Transparent rates for <em>every</em> celebration.</h2>
+        <p class="section-kicker">Daftar Harga Mingle Photobooth</p>
+        <h2 class="section-title">Harga transparan untuk <em>setiap</em> perayaan.</h2>
       </div>
       <p class="section-desc">
-        Choose between our <strong>Classic Photobooth (dengan box)</strong>, <strong>Mingle Photobooth</strong> (with or without prints), or flexible per-print pricing.
+        Pilih paket <strong>Paowper Classic (dengan box)</strong>, <strong>Mingle Photobooth</strong> (tanpa cetak atau + cetak foto), atau hitungan fleksibel per cetak.
       </p>
     </div>
 
     <!-- Group 1: Classic Photobooth (dengan box) -->
     <div class="pricing-group" data-reveal>
       <div class="pricing-group-head">
-        <h3>Classic Photobooth <span class="group-tag">(dengan box)</span></h3>
-        <p>DSLR photobooth station, thermal printing, custom frames, digital delivery &amp; professional crew.</p>
+        <h3>Paowper Classic <span class="group-tag">(dengan box)</span></h3>
+        <p>Setup DSLR Photobooth, Thermal Print, Custom Frame, pengiriman digital &amp; kru profesional.</p>
       </div>
 
       <div class="pricing-grid pricing-grid-3">
@@ -34,7 +34,7 @@ import {
               {pkg.popular ? (
                 <div class="price-pill-row">
                   <span class="duration-pill">{pkg.duration}</span>
-                  <span class="popular-tag">Popular</span>
+                  <span class="popular-tag">Populer</span>
                 </div>
               ) : (
                 <span class="duration-pill">{pkg.duration}</span>
@@ -52,7 +52,7 @@ import {
               rel="noopener noreferrer"
               class={`btn ${pkg.popular ? 'btn-primary' : 'btn-outline'} btn-full`}
             >
-              Book {pkg.duration}
+              Paket {pkg.duration}
             </a>
           </article>
         ))}
@@ -63,14 +63,14 @@ import {
     <div class="pricing-group" data-reveal>
       <div class="pricing-group-head">
         <h3>Mingle Photobooth</h3>
-        <p>Roaming crew experience&mdash;available <strong>Tanpa Cetak</strong> (digital &amp; boomerang) or <strong>+ Cetak Foto</strong>.</p>
+        <p>Pengalaman kru keliling&mdash;tersedia pilihan <strong>Tanpa Cetak</strong> (foto digital &amp; boomerang) atau <strong>+ Cetak Foto</strong>.</p>
       </div>
 
       <div class="mingle-split">
         <div class="mingle-tier-panel">
           <div class="mingle-panel-head">
             <span class="duration-pill">Tanpa Cetak</span>
-            <span class="panel-sub">Digital photos, short videos &amp; boomerang</span>
+            <span class="panel-sub">Foto digital, video pendek &amp; boomerang</span>
           </div>
           <div class="tier-rows">
             {MINGLE_NO_PRINT_TIERS.map((tier) => (
@@ -85,7 +85,7 @@ import {
                   rel="noopener noreferrer"
                   class="btn btn-outline btn-sm"
                 >
-                  Book
+                  Pesan
                 </a>
               </div>
             ))}
@@ -95,7 +95,7 @@ import {
         <div class="mingle-tier-panel panel-navy">
           <div class="mingle-panel-head">
             <span class="duration-pill">Photobooth + Cetak Foto</span>
-            <span class="panel-sub">Roaming crew + instant printed keepsakes</span>
+            <span class="panel-sub">Kru keliling + kenangan cetak instan</span>
           </div>
           <div class="tier-rows">
             {MINGLE_WITH_PRINT_TIERS.map((tier) => (
@@ -110,7 +110,7 @@ import {
                   rel="noopener noreferrer"
                   class="btn btn-cream btn-sm"
                 >
-                  Book
+                  Pesan
                 </a>
               </div>
             ))}

@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = 'Paowper.Booth — Every Moments Should Be Printed',
-  description = 'Paowper.Booth in Situbondo, Indonesia. DSLR Photobooth & Mingle Photobooth offering professional photo printing and memorable interactive event experiences.',
+  title = 'Paowper.Booth — Every Moments Should Be Printed.',
+  description = 'Paowper.Booth di Situbondo, Indonesia. Layanan DSLR Photobooth & Mingle Photobooth dengan Thermal Print berkualitas, Custom Frame, dan pengalaman acara yang hangat serta berkesan.',
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://paowper.site').toString();
@@ -33,7 +33,7 @@ const localBusinessSchema = {
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -67,7 +67,7 @@ const localBusinessSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
     <slot />
     <script>
       import '../scripts/main';

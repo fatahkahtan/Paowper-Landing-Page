@@ -12,13 +12,13 @@ function getItemClass(variant?: 'featured' | 'wide' | 'standard'): string {
   <div class="container">
     <div class="section-header portfolio-header" data-reveal>
       <div>
-        <p class="section-kicker">Real Documentation</p>
-        <h2 class="section-title">Frames from <em>real celebrations.</em></h2>
+        <p class="section-kicker">Dokumentasi Nyata</p>
+        <h2 class="section-title">Potret dari <em>perayaan nyata.</em></h2>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="Filter portfolio by category">
-        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-        <button type="button" class="filter-btn" data-filter="bride" role="tab" aria-selected="false">Bride</button>
+      <div class="filter-bar" role="tablist" aria-label="Filter portofolio berdasarkan kategori">
+        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+        <button type="button" class="filter-btn" data-filter="bride" role="tab" aria-selected="false">Pengantin</button>
         <button type="button" class="filter-btn" data-filter="maids" role="tab" aria-selected="false">Bridesmaids</button>
         <button type="button" class="filter-btn" data-filter="rame" role="tab" aria-selected="false">Rame-rame</button>
       </div>
@@ -31,7 +31,7 @@ function getItemClass(variant?: 'featured' | 'wide' | 'standard'): string {
             type="button"
             class="portfolio-trigger"
             data-index={String(idx)}
-            aria-label={item.ariaLabel ?? `Open ${item.alt} in lightbox`}
+            aria-label={item.ariaLabel ?? `Buka foto ${item.alt} di pratinjau`}
           >
             <img
               src={getCloudinaryUrl(item.cloudinaryPublicId, item.layoutVariant === 'featured' ? 1400 : 1000)}
@@ -43,7 +43,7 @@ function getItemClass(variant?: 'featured' | 'wide' | 'standard'): string {
             />
             <span class="portfolio-overlay">
               <span class="overlay-cat">{item.categoryLabel}</span>
-              <span class="overlay-zoom">View Frame +</span>
+              <span class="overlay-zoom">Lihat Foto +</span>
             </span>
           </button>
         </figure>
@@ -52,15 +52,15 @@ function getItemClass(variant?: 'featured' | 'wide' | 'standard'): string {
   </div>
 </section>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio photo viewer" hidden>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Penampil foto portofolio" hidden>
   <div class="lightbox-backdrop" data-lightbox-close></div>
   <div class="lightbox-dialog">
-    <button type="button" class="lightbox-close" aria-label="Close lightbox" data-lightbox-close>&times;</button>
-    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&larr;</button>
+    <button type="button" class="lightbox-close" aria-label="Tutup pratinjau foto" data-lightbox-close>&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto sebelumnya">&larr;</button>
     <figure class="lightbox-figure">
       <img id="lightboxImg" src="" alt="" />
       <figcaption id="lightboxCaption"></figcaption>
     </figure>
-    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">&rarr;</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Foto berikutnya">&rarr;</button>
   </div>
 </div>

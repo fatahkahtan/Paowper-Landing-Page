@@ -7,32 +7,32 @@ export interface FaqItem {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'What is the difference between Paowper Classic and Mingle Photobooth?',
+    question: 'Apa perbedaan antara Paowper Classic dan Mingle Photobooth?',
     answer:
-      'Paowper Classic is a dedicated DSLR photobooth station with thermal photo printing, custom photo frames, and digital delivery. Mingle Photobooth requires no conventional booth—our crew approaches guests directly for candid interactions, flexible coverage, plus short videos and boomerang content.',
+      'Paowper Classic adalah layanan Setup DSLR Photobooth dengan Thermal Print, Custom Frame, serta pengiriman file digital. Sementara Mingle Photobooth tidak memerlukan booth konvensional—kru kami langsung menghampiri tamu untuk momen candid yang lebih fleksibel, lengkap dengan video pendek dan konten boomerang.',
   },
   {
     id: 'faq-2',
-    question: 'Where is Paowper.Booth based?',
+    question: 'Di mana lokasi Paowper.Booth?',
     answer:
-      'Paowper.Booth is based in Situbondo, Indonesia. Contact us via WhatsApp with your event date and venue details to check availability.',
+      'Paowper.Booth berlokasi di Situbondo, Indonesia. Hubungi kami lewat WhatsApp dengan detail tanggal dan lokasi acara Anda untuk mengecek ketersediaan jadwal.',
   },
   {
     id: 'faq-3',
-    question: 'What is included in Paowper Classic packages?',
+    question: 'Apa saja yang sudah termasuk dalam paket Paowper Classic?',
     answer:
-      'All Paowper Classic packages include a DSLR photobooth, thermal photo printing, unlimited photo printing according to the approved package inclusions, custom photo frames, digital photo delivery, and a professional crew on site.',
+      'Semua paket Paowper Classic sudah termasuk DSLR Photobooth, Thermal Print, cetak foto sepuasnya sesuai ketentuan paket yang disepakati, Custom Frame, pengiriman file foto digital, serta kru profesional di lokasi.',
   },
   {
     id: 'faq-4',
-    question: 'Can we customize the photo frame design?',
+    question: 'Apakah desain frame foto bisa disesuaikan dengan tema acara?',
     answer:
-      'Yes. Custom photo frames are included in Paowper Classic so your prints align with your event’s theme and details.',
+      'Ya, tentu bisa. Layanan Custom Frame sudah termasuk dalam paket Paowper Classic sehingga hasil cetak selaras dengan tema, nama, dan detail acara Anda.',
   },
   {
     id: 'faq-5',
-    question: 'How do we book Paowper.Booth for our event?',
+    question: 'Bagaimana cara booking Paowper.Booth untuk acara kami?',
     answer:
-      'Click any WhatsApp button on this page to message us directly with your preferred service, duration, date, and venue. Our team will confirm availability and guide you through the next steps.',
+      'Klik tombol WhatsApp mana saja di halaman ini untuk langsung mengirim pesan berisi pilihan layanan, durasi, tanggal, dan lokasi acara Anda. Tim kami akan segera mengonfirmasi ketersediaan dan memandu langkah selanjutnya.',
   },
 ];
